@@ -3,6 +3,8 @@ import { Inter, Outfit } from 'next/font/google';
 import './globals.css';
 import { CustomCursor } from '@/components/custom-cursor';
 import { Navbar } from '@/components/navbar';
+import { AuthProvider } from '@/components/auth-provider';
+import { ErrorBoundary } from '@/components/error-boundary';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -27,9 +29,13 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${outfit.variable} dark`}>
       <body className="bg-[#050505] text-white antialiased selection:bg-violet-500/30" suppressHydrationWarning>
-        <CustomCursor />
-        <Navbar />
-        {children}
+        <ErrorBoundary>
+          <AuthProvider>
+            <CustomCursor />
+            <Navbar />
+            {children}
+          </AuthProvider>
+        </ErrorBoundary>
       </body>
     </html>
   );
